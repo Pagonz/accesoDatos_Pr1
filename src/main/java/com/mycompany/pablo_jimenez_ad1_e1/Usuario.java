@@ -4,11 +4,13 @@
  */
 package com.mycompany.pablo_jimenez_ad1_e1;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Pablo
  */
-public class Usuario {
+public class Usuario implements Serializable{
     
     private String identificador;
     private String password;
