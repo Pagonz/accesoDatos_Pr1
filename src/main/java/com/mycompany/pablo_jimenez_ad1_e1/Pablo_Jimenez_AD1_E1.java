@@ -37,13 +37,7 @@ public class Pablo_Jimenez_AD1_E1 {
 
         } else {
 
-            try {
-                System.err.println("No hay datos guardados.");
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-
+            System.err.println("No hay datos guardados.");
         }
 
         int opcion;
@@ -91,30 +85,36 @@ public class Pablo_Jimenez_AD1_E1 {
     }
 
     private static void cargarUsuarios() {
-        if (cambiosSinGuardar) {
-            System.out.println("Ha realizado cambios que no ha guardado en disco.");
-            System.out.println("Si continua la carga del archivo se restauraran los datos de disco y se perderan los cambios no guardados");
-            System.out.println("¿Desea continuar con la carga y restaurar los datos del archivo?");
-            System.out.println("Pulse S/N");
-
-            if (sc.nextLine().equalsIgnoreCase("s")) {
-                cambiosSinGuardar = false;
-                cargarUsuarios();
-            } else {
-                System.out.println("Guarde los cambios antes de volver a cargar los usuarios...");
-            }
-
+        File file = new File(userdat);
+        if (!file.exists()) {
+            System.out.println("El archivo que se intenta cargar no existe");
         } else {
 
-            try (FileInputStream fis = new FileInputStream(userdat); ObjectInputStream ois = new ObjectInputStream(fis)) {
+            if (cambiosSinGuardar) {
+                System.out.println("Ha realizado cambios que no ha guardado en disco.");
+                System.out.println("Si continua la carga del archivo se restauraran los datos de disco y se perderan los cambios no guardados");
+                System.out.println("¿Desea continuar con la carga y restaurar los datos del archivo?");
+                System.out.println("Pulse S/N");
 
-                listaUsuarios = (ArrayList<Usuario>) ois.readObject(); //leo el archivo dat y lo paso a la lista
-                ois.close();
-                System.out.println("Se han cargado los datos correctamente");
-            } catch (IOException | ClassNotFoundException e) {
-                System.out.println(e);
+                if (sc.nextLine().equalsIgnoreCase("s")) {
+                    cambiosSinGuardar = false;
+                    cargarUsuarios();
+                } else {
+                    System.out.println("Guarde los cambios antes de volver a cargar los usuarios...");
+                }
+
+            } else {
+
+                try (FileInputStream fis = new FileInputStream(userdat); ObjectInputStream ois = new ObjectInputStream(fis)) {
+
+                    listaUsuarios = (ArrayList<Usuario>) ois.readObject(); //leo el archivo dat y lo paso a la lista
+                    ois.close();
+                    System.out.println("Se han cargado los datos correctamente");
+                } catch (IOException | ClassNotFoundException e) {
+                    System.out.println(e);
+                }
+
             }
-
         }
     }
 
@@ -126,23 +126,11 @@ public class Pablo_Jimenez_AD1_E1 {
         //buscamos para borrar de la lista el identificador
 
         if (encontrado) {
-            try {
-                System.out.println("Usuario eliminado correctamente");
-                Thread.sleep(1000);
+            System.out.println("Usuario eliminado correctamente");
+            cambiosSinGuardar = true;
 
-            } catch (InterruptedException ex) {
-                Logger.getLogger(Pablo_Jimenez_AD1_E1.class
-                        .getName()).log(Level.SEVERE, null, ex);
-            }
         } else {
-            try {
-                System.out.println("El identificador no existe en la lista");
-                Thread.sleep(1000);
-
-            } catch (InterruptedException ex) {
-                Logger.getLogger(Pablo_Jimenez_AD1_E1.class
-                        .getName()).log(Level.SEVERE, null, ex);
-            }
+            System.out.println("El identificador no existe en la lista");
 
         }
 
